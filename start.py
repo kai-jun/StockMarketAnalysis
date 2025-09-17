@@ -1,11 +1,14 @@
 import pandas
 
-data = pandas.read_csv('stock/MSFT.csv')
+data = pandas.read_csv('MSFT.csv')
 
-# format data
+# Empty list to store cleaned values
+cleaned = []
+
 for x in data['Close/Last']:
-    data['Close/Last']=float(x[1:])
-  
+    cleaned.append(float(x[1:]))   # remove '$' and convert to float
+
+data['Close/Last'] = cleaned
 print(data.info())
 
 # 5-days SMA

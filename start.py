@@ -11,29 +11,25 @@ for x in data['Close/Last']:
 data['Close/Last'] = cleaned
 print(data.info())
 
-# test validation
-# data['test_SMA'] = data['Close/Last'].rolling(window=5).mean()
+
 
 
 def SMA(close,period):
-    sma=[0,0,0,0]
-    # hardcode blank data for sma calculation first
-
-    sum=0
-    j=0
+    sma=[]
+    
     for i in range(len(close)):
-        while j <= period:
-            j=i+j
-            sum+=close[j] 
-            j+=1    
-            if j == period:
-                sma.append(sum/period)
-                sum=0
-                j=0  
-                  
-        print(i,j)
+        if i<period-1: #index 0-3
+            sma.append(None)
+        else:   # index 4
+            total=0
+            for j in range(period):
+                total+=close[i-j] 
+            sma.append(total/period)
+           
     return sma
+     
 
 data['custom_SMA']=SMA(data['Close/Last'],5) 
-
-# print(data)
+# test validation
+data['test_SMA'] = data['Close/Last'].rolling(window=5).mean()
+print(data)
